@@ -42,4 +42,42 @@ document.addEventListener("DOMContentLoaded", () => {
         renderTodos();
       });
 
+      const editBtn = li.querySelector(".edit-btn");
+
+      editBtn.addEventListener("click", () => {
+        const newText = prompt("Edit task:", todo.text); 
+        if (newText !== null) {
+          todo.text = newText.trim(); 
+          saveTodos(); 
+          renderTodos(); 
+        }
+      });
+
+      const deleteBtn = li.querySelector(".delete-btn");
+      deleteBtn.addEventListener("click", () => {
+        todos.splice(index, 1); 
+        saveTodos();
+        renderTodos();
+      });
+
+      todoList.appendChild(li);
+    });
+  }
+
+  addTodoBtn.addEventListener("click", () => {
+    const text = todoInput.value.trim();
+    if (text) {
+      todos.push({ text, completed: false }); 
+      todoInput.value = ""; 
+      saveTodos(); 
+      renderTodos(); 
     }
+  });
+  todoInput.addEventListener("keypress", (e) => {
+    if (e.key === "Enter") {
+      addTodoBtn.click();
+    }
+  });
+  renderTodos();
+});
+ 
